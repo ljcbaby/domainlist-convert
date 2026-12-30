@@ -22,8 +22,11 @@ func convertDomain(s *os.File, t *os.File) error {
 		if line == "payload:" {
 			continue
 		}
-		line = strings.TrimPrefix(line, `- '`)
-		line = strings.TrimSuffix(line, `'`)
+
+		line = strings.TrimSpace(strings.TrimPrefix(line, `-`))
+		if len(line) != 0 && (line[0] == '\'' || line[0] == '"') {
+			line = line[1 : len(line)-1]
+		}
 
 		if len(line) == 0 {
 			continue

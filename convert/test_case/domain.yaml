@@ -2,6 +2,8 @@
 
 payload:
   - '265.com'
+  - "265.com"
+  -    "265.com"
   - '+.google.com'
   - 'git.*.com'
   - '*.baidu.com'
